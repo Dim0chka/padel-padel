@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Padel-padel — играй по-новому</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <style>
+    :root {
+      --dark-bg: #0a0a0a;
+      --darker-bg: #000000;
+      --card-bg: rgba(30, 30, 30, 0.8);
+      --text-light: #ffffff;
+      --text-gray: #a0a0a0;
+      --accent-orange: #ff6b35;
+      --accent-orange-light: #ff8c5a;
+      --accent-orange-dark: #e55a2b;
+      --gradient-orange: linear-gradient(135deg, #ff6b35, #f7931e);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--dark-bg);
+      color: var(--text-light);
+      overflow-x: hidden;
+      line-height: 1.6;
+      max-width: 100vw;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+      padding-right: var(--scrollbar-width, 0);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--darker-bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent-orange);
+      border-radius: 4px;
+    }
+
+    header {
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      max-width: 100vw;
+      top: 0;
+      z-index: 1000;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 107, 53, 0.1);
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 2rem;
+      background: var(--gradient-orange);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+      z-index: 1001;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+    }
+
+    nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    nav a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: var(--accent-orange);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover:after {
+      width: 100%;
+    }
+
+    nav a:hover {
+      color: var(--accent-orange);
+    }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .burger span {
+      width: 25px;
+      height: 3px;
+      background: var(--text-light);
+      margin: 3px 0;
+      transition: 0.3s;
+    }
+
+    .burger.active span:nth-child(1) {
+      transform: rotate(-45deg) translate(-5px, 6px);
+    }
+
+    .burger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .burger.active span:nth-child(3) {
+      transform: rotate(45deg) translate(-5px, -6px);
+    }
+
+    .hero {
+      min-height: 100vh;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 5%;
+      position: relative;
+      overflow: hidden;
+      max-width: 100vw;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      z-index: 150;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 4.5rem;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff 0%, #ff6b35 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 5px 15px rgba(255, 107, 53, 0.2);
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      margin-bottom: 2.5rem;
+      color: var(--text-gray);
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn {
+      padding: 1.2rem 3rem;
+      background: var(--gradient-orange);
+      border: none;
+      border-radius: 50px;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+    }
+
+    .btn:active {
+      transform: translateY(-1px);
+    }
+
+    /* Стили для анимации ракетки и мяча */
+    .animation-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .padel-racket {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      left: 15%;
+      top: 25%;
+      transform-origin: bottom center;
+      filter: drop-shadow(0 10px 30px rgba(255, 107, 53, 0.4));
+      z-index: 60;
+    }
+
+    .racket-handle {
+      position: absolute;
+      width: 25px;
+      height: 100px;
+      background: linear-gradient(180deg, #333 0%, #111 100%);
+      border-radius: 12px;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: inset 0 2px 10px rgba(255, 107, 53, 0.3);
+    }
+
+    .racket-head {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border: 12px solid var(--accent-orange);
+      border-radius: 50%;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+      box-shadow: 0 0 30px rgba(255, 107, 53, 0.5), inset 0 0 20px rgba(255, 107, 53, 0.2);
+    }
+
+    .racket-strings {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+    }
+
+    .string-vertical,
+    .string-horizontal {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .string-vertical {
+      width: 2px;
+      height: 100%;
+      top: 0;
+    }
+
+    .string-horizontal {
+      height: 2px;
+      width: 100%;
+      left: 0;
+    }
+
+    .padel-ball {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffeb3b, #fdd835);
+      box-shadow: 
+        0 5px 20px rgba(255, 235, 59, 0.6),
+        inset -5px -5px 15px rgba(0, 0, 0, 0.2),
+        inset 5px 5px 15px rgba(255, 255, 255, 0.3);
+      left: 13%;
+      top: 27%;
+      z-index: 70;
+    }
+
+    .ball-highlight {
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
+      border-radius: 50%;
+      top: 10px;
+      left: 15px;
+    }
+
+    /* Эффект удара */
+    .impact-effect {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 107, 53, 0.6) 0%, transparent 70%);
+      left: 10%;
+      top: 23%;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 65;
+    }
+
+    .impact-ring {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border: 3px solid var(--accent-orange);
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+    }
+
+    /* Частицы */
+    .particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: var(--accent-orange);
+      border-radius: 50%;
+      opacity: 0;
+      box-shadow: 0 0 10px var(--accent-orange);
+      z-index: 65;
+    }
+
+    .motion-trail {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 235, 59, 0.3), transparent);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 65;
+    }
+
+    /* Модальное окно политики */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(5px);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      margin: 2rem;
+      padding: 3rem;
+      border-radius: 20px;
+      max-width: 800px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      border: 1px solid rgba(255, 107, 53, 0.2);
+      animation: slideUp 0.4s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .modal-content::-webkit-scrollbar-thumb {
+      background: var(--accent-orange);
+      border-radius: 4px;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255, 107, 53, 0.1);
+    }
+
+    .close-modal:hover {
+      background: var(--accent-orange);
+      transform: rotate(90deg);
+    }
+
+    .modal-content h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      color: var(--accent-orange);
+      padding-right: 3rem;
+    }
+
+    .modal-content h3 {
+      font-size: 1.5rem;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      color: var(--text-light);
+    }
+
+    .modal-content p {
+      color: var(--text-gray);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .modal-content ul {
+      color: var(--text-gray);
+      margin-left: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-content ul li {
+      margin-bottom: 0.5rem;
+      line-height: 1.6;
+    }
+
+    /* Модальное окно галереи */
+    #galleryModal {
+      display: none;
+      position: fixed;
+      z-index: 3000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(10px);
+    }
+
+    #galleryModal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .gallery-modal-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-modal-image {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(255, 107, 53, 0.3);
+      animation: scaleIn 0.4s ease;
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .gallery-close {
+      position: absolute;
+      top: -50px;
+      right: 0;
+      font-size: 3rem;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255, 107, 53, 0.2);
+      z-index: 3001;
+    }
+
+    .gallery-close:hover {
+      background: var(--accent-orange);
+      transform: rotate(90deg);
+    }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 107, 53, 0.8);
+      color: white;
+      border: none;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3001;
+      backdrop-filter: blur(5px);
+    }
+
+    .gallery-nav:hover {
+      background: var(--accent-orange);
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 10px 30px rgba(255, 107, 53, 0.5);
+    }
+
+    .gallery-nav:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    .gallery-nav.prev {
+      left: 20px;
+    }
+
+    .gallery-nav.next {
+      right: 20px;
+    }
+
+    .gallery-counter {
+      position: absolute;
+      bottom: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 107, 53, 0.2);
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      color: var(--text-light);
+      font-weight: 600;
+      backdrop-filter: blur(5px);
+    }
+
+    .section {
+      padding: 8rem 5%;
+      position: relative;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 4rem;
+      position: relative;
+    }
+
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--gradient-orange);
+      border-radius: 2px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: var(--accent-orange);
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+      color: var(--text-gray);
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border-radius: 20px;
+      text-align: center;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      border-color: rgba(255, 107, 53, 0.3);
+    }
+
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 1.5rem;
+      background: var(--gradient-orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--text-light);
+    }
+
+    .feature-card p {
+      color: var(--text-gray);
+      font-size: 1rem;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .price-card {
+      background: var(--card-bg);
+      padding: 3rem 2.5rem;
+      border-radius: 20px;
+      text-align: left;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+      border-color: rgba(255, 107, 53, 0.3);
+    }
+
+    .price-card.popular {
+      border: 2px solid var(--accent-orange);
+      background: linear-gradient(135deg, rgba(255, 107, 53, 0.05) 0%, rgba(30, 30, 30, 0.8) 100%);
+    }
+
+    .price-card.popular:before {
+      content: 'ХИТ';
+      position: absolute;
+      top: 20px;
+      right: -30px;
+      background: var(--accent-orange);
+      color: white;
+      padding: 5px 40px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transform: rotate(45deg);
+      box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+    }
+
+    .price-tag {
+      display: inline-block;
+      background: var(--gradient-orange);
+      padding: 0.5rem 1.5rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: white;
+      box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+    }
+
+    .price-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--text-light);
+      font-weight: 800;
+    }
+
+    .price-amount {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin: 1rem 0;
+      background: var(--gradient-orange);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .price-period {
+      font-size: 1.1rem;
+      color: var(--text-gray);
+      font-weight: 500;
+    }
+
+    .price-description {
+      color: var(--text-gray);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .price-card ul {
+      list-style: none;
+      margin: 2rem 0;
+    }
+
+    .price-card ul li {
+      padding: 0.8rem 0;
+      padding-left: 2rem;
+      position: relative;
+      color: var(--text-gray);
+      font-size: 0.95rem;
+    }
+
+    .price-card ul li:before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--accent-orange);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    /* Раздел абонементов */
+    .subscription-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .subscription-card {
+      background: var(--card-bg);
+      padding: 2.5rem 2rem;
+      border-radius: 20px;
+      text-align: center;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .subscription-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+      border-color: rgba(255, 107, 53, 0.5);
+    }
+
+    .subscription-card:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-orange);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .subscription-card:hover:before {
+      transform: scaleX(1);
+    }
+
+    .subscription-number {
+      font-size: 3rem;
+      font-weight: 900;
+      background: var(--gradient-orange);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .subscription-label {
+      font-size: 0.9rem;
+      color: var(--text-gray);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .subscription-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .subscription-old-price {
+      text-decoration: line-through;
+      color: var(--text-gray);
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .subscription-economy {
+      background: rgba(255, 107, 53, 0.1);
+      color: var(--accent-orange);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 1rem 0;
+      display: inline-block;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      border-radius: 15px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-item::after {
+      content: '🔍';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3rem;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 3rem;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1.2rem;
+      background: rgba(20, 20, 20, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      color: var(--text-light);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-orange);
+      box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+    }
+
+    .file-upload {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .file-upload input[type="file"] {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .file-upload-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1.2rem;
+      background: rgba(20, 20, 20, 0.8);
+      border: 2px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: var(--text-gray);
+    }
+
+    .file-upload-label:hover {
+      border-color: var(--accent-orange);
+      background: rgba(255, 107, 53, 0.05);
+      color: var(--text-light);
+    }
+
+    .file-upload-icon {
+      font-size: 1.5rem;
+    }
+
+    .file-name {
+      margin-top: 0.5rem;
+      color: var(--accent-orange);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    footer {
+      background: var(--darker-bg);
+      padding: 5rem 5% 3rem;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin-bottom: 2rem;
+      background: var(--gradient-orange);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .footer-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      margin: 3rem 0;
+    }
+
+    .footer-section h4 {
+      color: var(--accent-orange);
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+    }
+
+    .footer-section p,
+    .footer-section a {
+      color: var(--text-gray);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.8rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section a:hover {
+      color: var(--accent-orange);
+    }
+
+    .footer-section a {
+      cursor: pointer;
+    }
+
+    .copyright {
+      color: var(--text-gray);
+      padding-top: 3rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: 3rem;
+    }
+
+    /* Мобильная анимация */
+    @media (max-width: 768px) {
+      .padel-racket {
+        right: 5%;
+        left: auto;
+        top: 15%;
+        transform: none;
+      }
+
+      .padel-ball {
+        right: calc(5% + 60px);
+        left: auto;
+        top: 18%;
+        transform: none;
+      }
+
+      .impact-effect {
+        right: calc(5% + 50px);
+        left: auto;
+        top: 15%;
+        transform: none;
+      }
+
+      .gallery-close {
+        top: -40px;
+        width: 45px;
+        height: 45px;
+        font-size: 2rem;
+      }
+
+      .gallery-nav {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+      }
+
+      .gallery-nav.prev {
+        left: 10px;
+      }
+
+      .gallery-nav.next {
+        right: 10px;
+      }
+
+      .gallery-counter {
+        bottom: -40px;
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+      }
+
+      .gallery-modal-image {
+        max-height: 80vh;
+      }
+    }
+
+    @media (max-width: 1200px) {
+      .hero h1 {
+        font-size: 3.5rem;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+      }
+      
+      .features-grid,
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .subscription-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .padel-racket {
+        width: 140px;
+        height: 140px;
+      }
+
+      .racket-head {
+        width: 110px;
+        height: 110px;
+      }
+
+      .racket-handle {
+        width: 20px;
+        height: 80px;
+      }
+
+      .padel-ball {
+        width: 55px;
+        height: 55px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .burger {
+        display: flex;
+      }
+      
+      nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: rgba(10, 10, 10, 0.98);
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.5s;
+        z-index: 999;
+      }
+      
+      nav.active {
+        right: 0;
+      }
+      
+      nav ul {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+      }
+
+      nav a {
+        font-size: 1.3rem;
+      }
+      
+      .hero {
+        padding: 0 3%;
+        min-height: 100vh;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+      
+      .hero p {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+        padding: 0;
+      }
+
+      .btn {
+        padding: 1rem 2rem;
+        font-size: 0.95rem;
+      }
+      
+      .section {
+        padding: 4rem 5%;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+        margin-bottom: 2.5rem;
+      }
+      
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .about-text h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .about-text p {
+        font-size: 0.95rem;
+      }
+
+      .features-grid,
+      .pricing-grid,
+      .subscription-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .feature-card,
+      .price-card,
+      .subscription-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .feature-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+      }
+
+      .feature-card h3,
+      .price-card h3 {
+        font-size: 1.3rem;
+      }
+
+      .feature-card p {
+        font-size: 0.9rem;
+      }
+
+      .price-amount {
+        font-size: 2.2rem;
+      }
+
+      .subscription-number {
+        font-size: 2.5rem;
+      }
+
+      .subscription-price {
+        font-size: 1.8rem;
+      }
+
+      .contact-form {
+        padding: 2rem 1.5rem;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        padding: 1rem;
+        font-size: 0.95rem;
+      }
+
+      .padel-racket {
+        width: 100px;
+        height: 100px;
+      }
+
+      .racket-head {
+        width: 75px;
+        height: 75px;
+        border: 6px solid var(--accent-orange);
+      }
+
+      .racket-handle {
+        width: 16px;
+        height: 60px;
+      }
+
+      .padel-ball {
+        width: 45px;
+        height: 45px;
+      }
+
+      .ball-highlight {
+        width: 16px;
+        height: 16px;
+        top: 7px;
+        left: 9px;
+      }
+
+      .impact-effect {
+        width: 100px;
+        height: 100px;
+      }
+
+      .impact-ring {
+        width: 80px;
+        height: 80px;
+      }
+
+      .particle {
+        width: 5px;
+        height: 5px;
+      }
+
+      .motion-trail {
+        width: 60px;
+        height: 60px;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+      }
+
+      header {
+        padding: 1rem 5%;
+      }
+
+      .footer-info {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .footer-logo {
+        font-size: 2rem;
+      }
+
+      .footer-section h4 {
+        font-size: 1.1rem;
+      }
+
+      .footer-section p,
+      .footer-section a {
+        font-size: 0.9rem;
+      }
+
+      .modal-content {
+        padding: 2rem;
+        margin: 1rem;
+      }
+
+      .modal-content h2 {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        padding-right: 2rem;
+      }
+
+      .modal-content h3 {
+        font-size: 1.2rem;
+        margin-top: 1.5rem;
+      }
+
+      .modal-content p,
+      .modal-content ul {
+        font-size: 0.9rem;
+      }
+
+      .close-modal {
+        top: 1rem;
+        right: 1rem;
+        width: 35px;
+        height: 35px;
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      nav {
+        width: 100%;
+      }
+
+      .hero {
+        padding: 0 5%;
+      }
+      
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+
+      .hero p {
+        font-size: 0.85rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .btn {
+        padding: 0.85rem 1.5rem;
+        font-size: 0.85rem;
+      }
+      
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .section {
+        padding: 3rem 5%;
+      }
+
+      .padel-racket {
+        width: 80px;
+        height: 80px;
+        right: 3%;
+      }
+
+      .racket-head {
+        width: 60px;
+        height: 60px;
+        border: 5px solid var(--accent-orange);
+      }
+
+      .racket-handle {
+        width: 14px;
+        height: 50px;
+      }
+
+      .padel-ball {
+        width: 36px;
+        height: 36px;
+        right: calc(3% + 45px);
+      }
+
+      .ball-highlight {
+        width: 14px;
+        height: 14px;
+        top: 6px;
+        left: 7px;
+      }
+
+      .impact-effect {
+        width: 80px;
+        height: 80px;
+        right: calc(3% + 40px);
+      }
+
+      .impact-ring {
+        width: 65px;
+        height: 65px;
+        border: 2px solid var(--accent-orange);
+      }
+
+      .particle {
+        width: 4px;
+        height: 4px;
+      }
+
+      .motion-trail {
+        width: 50px;
+        height: 50px;
+      }
+
+      .contact-form {
+        padding: 1.5rem;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        padding: 0.9rem;
+        font-size: 0.9rem;
+      }
+
+      .about-text h3 {
+        font-size: 1.3rem;
+      }
+
+      .feature-card,
+      .price-card,
+      .subscription-card {
+        padding: 1.5rem 1rem;
+      }
+
+      .feature-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+      }
+
+      .price-amount {
+        font-size: 2rem;
+      }
+
+      .subscription-number {
+        font-size: 2rem;
+      }
+
+      .subscription-price {
+        font-size: 1.5rem;
+      }
+
+      .modal-content {
+        padding: 1.5rem;
+        margin: 0.5rem;
+      }
+
+      .modal-content h2 {
+        font-size: 1.5rem;
+      }
+
+      .modal-content h3 {
+        font-size: 1.1rem;
+      }
+
+      .gallery-nav {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+      }
+
+      .gallery-close {
+        width: 40px;
+        height: 40px;
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#hero" class="logo" onclick="scrollToTop(event)">Padel-padel</a>
+    <div class="burger" id="burger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav id="nav">
+      <ul>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#features">Преимущества</a></li>
+        <li><a href="#pricing">Цены</a></li>
+        <li><a href="#gallery">Галерея</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="animation-container">
+      <div class="padel-racket" id="racket">
+        <div class="racket-head">
+          <div class="racket-strings">
+            <div class="string-vertical" style="left: 20%;"></div>
+            <div class="string-vertical" style="left: 40%;"></div>
+            <div class="string-vertical" style="left: 60%;"></div>
+            <div class="string-vertical" style="left: 80%;"></div>
+            <div class="string-horizontal" style="top: 20%;"></div>
+            <div class="string-horizontal" style="top: 40%;"></div>
+            <div class="string-horizontal" style="top: 60%;"></div>
+            <div class="string-horizontal" style="top: 80%;"></div>
+          </div>
+        </div>
+        <div class="racket-handle"></div>
+      </div>
+
+      <div class="padel-ball" id="ball">
+        <div class="ball-highlight"></div>
+      </div>
+
+      <div class="impact-effect" id="impact">
+        <div class="impact-ring"></div>
+        <div class="impact-ring" style="width: 180px; height: 180px;"></div>
+      </div>
+
+      <div class="particle" id="particle1"></div>
+      <div class="particle" id="particle2"></div>
+      <div class="particle" id="particle3"></div>
+      <div class="particle" id="particle4"></div>
+      <div class="particle" id="particle5"></div>
+      <div class="particle" id="particle6"></div>
+
+      <div class="motion-trail" id="trail1"></div>
+      <div class="motion-trail" id="trail2"></div>
+      <div class="motion-trail" id="trail3"></div>
+    </div>
+
+    <div class="hero-content">
+      <h1>ПАДЕЛ — СПОРТ НОВОГО ПОКОЛЕНИЯ</h1>
+      <p>Динамичная игра, объединяющая теннис и сквош. Прост в освоении, затягивает с первого удара. Присоединяйся к сообществу!</p>
+      <button class="btn" id="heroBtn" onclick="scrollToSection('#contact')">ЗАПИСАТЬСЯ НА ПРОБНОЕ</button>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <h2 class="section-title">О ПАДЕЛЕ</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>ЧТО ТАКОЕ ПАДЕЛ?</h3>
+        <p>Падел — это командная игра на закрытом корте с ограждениями из стекла или сетки. Подходит для всех возрастов и уровней подготовки.</p>
+        <p>Игра ведётся ракеткой, мяч подаётся под низким углом. Главное — взаимодействие с партнёром и стратегия.</p>
+        <p>Благодаря стенам игра становится более динамичной и тактически насыщенной, чем традиционный теннис.</p>
+      </div>
+      <div class="about-img">
+        <img src="./photo/daniil_padel_1.jpg" alt="Игра в падел" style="width: 100%; border-radius: 20px; box-shadow: 0 25px 50px rgba(0,0,0,0.3);">
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section" style="background: linear-gradient(to bottom, rgba(10,10,10,0.9) 0%, rgba(0,0,0,0.9) 100%);">
+    <h2 class="section-title">НАШИ ПРЕИМУЩЕСТВА</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>Профессиональные корты</h3>
+        <p>8 современных площадок с качественным покрытием и профессиональным освещением для игры в любое время</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👨‍🏫</div>
+        <h3>Опытные тренеры</h3>
+        <p>Индивидуальный подход и обучение по международным стандартам от сертифицированных инструкторов</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⏰</div>
+        <h3>Гибкий график</h3>
+        <p>Занятия в любое время. Подберём удобное для вас расписание с учётом ваших предпочтений</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <h2 class="section-title">АРЕНДА КОРТОВ</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <span class="price-tag">БУДНИЙ ДЕНЬ</span>
+        <h3>Дневной тариф</h3>
+        <div class="price-amount">
+          1 200 ₽
+          <span class="price-period">/час</span>
+        </div>
+        <p class="price-description">Понедельник - пятница с 8:00 до 17:00</p>
+        <ul>
+          <li>Аренда корта на 1 час</li>
+          <li>До 4 игроков</li>
+          <li>Освещение включено</li>
+          <li>Раздевалки и душевые</li>
+          <li>Бесплатная парковка</li>
+        </ul>
+        <button class="btn" onclick="scrollToSection('#contact')" style="width: 100%; margin-top: 1rem;">ЗАБРОНИРОВАТЬ</button>
+      </div>
+
+      <div class="price-card popular">
+        <span class="price-tag">ПОПУЛЯРНОЕ</span>
+        <h3>Вечерний тариф</h3>
+        <div class="price-amount">
+          1 800 ₽
+          <span class="price-period">/час</span>
+        </div>
+        <p class="price-description">Понедельник - пятница с 17:00 до 23:00</p>
+        <ul>
+          <li>Аренда корта на 1 час</li>
+          <li>До 4 игроков</li>
+          <li>Профессиональное освещение</li>
+          <li>Раздевалки и душевые</li>
+          <li>Бесплатная парковка</li>
+          <li>Кофе-зона</li>
+        </ul>
+        <button class="btn" onclick="scrollToSection('#contact')" style="width: 100%; margin-top: 1rem;">ЗАБРОНИРОВАТЬ</button>
+      </div>
+
+      <div class="price-card">
+        <span class="price-tag">ВЫХОДНЫЕ</span>
+        <h3>Выходной день</h3>
+        <div class="price-amount">
+          2 000 ₽
+          <span class="price-period">/час</span>
+        </div>
+        <p class="price-description">Суббота - воскресенье весь день</p>
+        <ul>
+          <li>Аренда корта на 1 час</li>
+          <li>До 4 игроков</li>
+          <li>Профессиональное освещение</li>
+          <li>Раздевалки и душевые</li>
+          <li>Бесплатная парковка</li>
+          <li>Кофе-зона</li>
+        </ul>
+        <button class="btn" onclick="scrollToSection('#contact')" style="width: 100%; margin-top: 1rem;">ЗАБРОНИРОВАТЬ</button>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top: 5rem;">АБОНЕМЕНТЫ</h2>
+    <p style="text-align: center; color: var(--text-gray); margin-bottom: 3rem; font-size: 1.1rem;">
+      Экономьте до 30% с абонементами на регулярные тренировки
+    </p>
+    <div class="subscription-grid">
+      <div class="subscription-card">
+        <div class="subscription-number">4</div>
+        <div class="subscription-label">Занятия</div>
+        <div class="subscription-price">5 600 ₽</div>
+        <div class="subscription-old-price">6 400 ₽</div>
+        <div class="subscription-economy">Экономия 800 ₽</div>
+        <button class="btn" onclick="scrollToSection('#contact')" style="width: 100%; margin-top: 1.5rem;">КУПИТЬ</button>
+      </div>
+
+      <div class="subscription-card">
+        <div class="subscription-number">8</div>
+        <div class="subscription-label">Занятий</div>
+        <div class="subscription-price">10 400 ₽</div>
+        <div class="subscription-old-price">12 800 ₽</div>
+        <div class="subscription-economy">Экономия 2 400 ₽</div>
+        <button class="btn" onclick="scrollToSection('#contact')" style="width: 100%; margin-top: 1.5rem;">КУПИТЬ</button>
+      </div>
+
+      <div class="subscription-card">
+        <div class="subscription-number">12</div>
+        <div class="subscription-label">Занятий</div>
+        <div class="subscription-price">14 400 ₽</div>
+        <div class="subscription-old-price">19 200 ₽</div>
+        <div class="subscription-economy">Экономия 4 800 ₽</div>
+        <button class="btn" onclick="scrollToSection('#contact')" style="width: 100%; margin-top: 1.5rem;">КУПИТЬ</button>
+      </div>
+
+      <div class="subscription-card">
+        <div class="subscription-number">20</div>
+        <div class="subscription-label">Занятий</div>
+        <div class="subscription-price">22 000 ₽</div>
+        <div class="subscription-old-price">32 000 ₽</div>
+        <div class="subscription-economy">Экономия 10 000 ₽</div>
+        <button class="btn" onclick="scrollToSection('#contact')" style="width: 100%; margin-top: 1.5rem;">КУПИТЬ</button>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem; padding: 2rem; background: rgba(255, 107, 53, 0.05); border-radius: 15px; border-left: 4px solid var(--accent-orange);">
+      <p style="color: var(--text-light); font-size: 1rem; line-height: 1.8;">
+        <strong>Условия абонементов:</strong><br>
+        • Срок действия абонемента — 60 дней с момента покупки<br>
+        • Возможность заморозки абонемента на 14 дней<br>
+        • Занятия можно переносить за 12 часов до начала<br>
+        • Действует на все корты и любое время<br>
+        • При покупке нового абонемента — скидка 5%
+      </p>
+    </div>
+  </section>
+
+  <section id="gallery" class="section" style="background: linear-gradient(to bottom, rgba(10,10,10,0.9) 0%, rgba(0,0,0,0.9) 100%);">
+    <h2 class="section-title">НАШИ КОРТЫ И ИГРОКИ</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item" onclick="openGallery(0)">
+        <img src="./photo/daniil_padel_3.jpg" alt="фото 1">
+      </div>
+      <div class="gallery-item" onclick="openGallery(1)">
+        <img src="./photo/daniil_padel_4.jpg" alt="фото 2">
+      </div>
+      <div class="gallery-item" onclick="openGallery(2)">
+        <img src="./photo/daniil_padel_5.jpg" alt="фото 3">
+      </div>
+      <div class="gallery-item" onclick="openGallery(3)">
+        <img src="./photo/daniil_padel_1.jpg" alt="фото 4">
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2 class="section-title">СВЯЗАТЬСЯ С НАМИ</h2>
+    <div class="contact-form">
+      <form id="contactForm">
+        <div class="form-group">
+          <input type="text" placeholder="Ваше имя *" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" placeholder="Телефон *" required>
+        </div>
+        <div class="form-group">
+          <input type="email" placeholder="Email">
+        </div>
+        <div class="form-group">
+          <textarea placeholder="Ваш вопрос или пожелание" rows="5"></textarea>
+        </div>
+        <div class="file-upload">
+          <input type="file" id="fileInput" accept="image/*" multiple onchange="handleFileSelect(event)">
+          <label for="fileInput" class="file-upload-label">
+            <span class="file-upload-icon">📎</span>
+            <span>Прикрепить фото (необязательно)</span>
+          </label>
+          <div id="fileName" class="file-name"></div>
+        </div>
+        <button type="submit" class="btn" style="width: 100%;">ОТПРАВИТЬ ЗАЯВКУ</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">Padel-padel</div>
+      <div class="footer-info">
+        <div class="footer-section">
+          <h4>КОНТАКТЫ</h4>
+          <p>📍 Москва, ул. Спортивная, 15</p>
+          <p>📞 +7 (495) 123-45-67</p>
+          <p>✉️ info@padel-padel.ru</p>
+        </div>
+        <div class="footer-section">
+          <h4>РЕЖИМ РАБОТЫ</h4>
+          <p>Пн-Пт: 8:00 - 23:00</p>
+          <p>Сб-Вс: 9:00 - 22:00</p>
+        </div>
+        <div class="footer-section">
+          <h4>ДОКУМЕНТЫ</h4>
+          <a onclick="openModal()">Политика конфиденциальности</a>
+          <a href="#">Договор оферты</a>
+          <a href="#">Правила клуба</a>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>© 2024 Padel-padel. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно политики -->
+  <div id="privacyModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      <h2>Политика конфиденциальности</h2>
+      
+      <h3>1. Общие положения</h3>
+      <p>Настоящая Политика конфиденциальности определяет порядок обработки и защиты персональных данных пользователей сайта Padel-padel.</p>
+      
+      <h3>2. Сбор персональных данных</h3>
+      <p>Мы собираем следующую информацию:</p>
+      <ul>
+        <li>Имя и фамилия</li>
+        <li>Контактный телефон</li>
+        <li>Адрес электронной почты</li>
+        <li>Данные о посещениях и бронированиях</li>
+      </ul>
+      
+      <h3>3. Использование данных</h3>
+      <p>Ваши персональные данные используются для:</p>
+      <ul>
+        <li>Обработки заявок и бронирований</li>
+        <li>Связи с вами по вопросам услуг</li>
+        <li>Информирования о специальных предложениях</li>
+        <li>Улучшения качества обслуживания</li>
+      </ul>
+      
+      <h3>4. Защита данных</h3>
+      <p>Мы применяем современные технологии защиты данных и не передаем вашу информацию третьим лицам без вашего согласия.</p>
+      
+      <h3>5. Ваши права</h3>
+      <p>Вы имеете право:</p>
+      <ul>
+        <li>Получить информацию о ваших персональных данных</li>
+        <li>Требовать исправления неточных данных</li>
+        <li>Удалить свои данные из нашей базы</li>
+        <li>Отозвать согласие на обработку данных</li>
+      </ul>
+      
+      <h3>6. Контактная информация</h3>
+      <p>По вопросам обработки персональных данных обращайтесь:</p>
+      <p>Email: privacy@padel-padel.ru</p>
+      <p>Телефон: +7 (495) 123-45-67</p>
+      
+      <p style="margin-top: 2rem; font-size: 0.9rem;">Дата последнего обновления: 15.01.2024</p>
+    </div>
+  </div>
+
+  <!-- Модальное окно галереи -->
+  <div id="galleryModal" class="modal">
+    <div class="gallery-modal-content">
+      <span class="gallery-close" onclick="closeGallery()">&times;</span>
+      <button class="gallery-nav prev" onclick="changeImage(-1)">‹</button>
+      <img class="gallery-modal-image" id="galleryImage" src="" alt="Фото">
+      <button class="gallery-nav next" onclick="changeImage(1)">›</button>
+      <div class="gallery-counter">
+        <span id="currentImage">1</span> / <span id="totalImages">4</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+   // Регистрация плагинов GSAP
+    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+    // Галерея изображений
+    const galleryImages = [
+      './photo/daniil_padel_3.jpg',
+      './photo/daniil_padel_4.jpg',
+      './photo/daniil_padel_5.jpg',
+      './photo/daniil_padel_1.jpg'
+    ];
+
+    let currentImageIndex = 0;
+
+    function openGallery(index) {
+      currentImageIndex = index;
+      const modal = document.getElementById('galleryModal');
+      const img = document.getElementById('galleryImage');
+      const currentSpan = document.getElementById('currentImage');
+      const totalSpan = document.getElementById('totalImages');
+      
+      img.src = galleryImages[currentImageIndex];
+      currentSpan.textContent = currentImageIndex + 1;
+      totalSpan.textContent = galleryImages.length;
+      
+      const scrollbarWidth = getScrollbarWidth();
+      document.body.style.paddingRight = scrollbarWidth + 'px';
+      document.body.classList.add('modal-open');
+      modal.classList.add('active');
+    }
+
+    function closeGallery() {
+      const modal = document.getElementById('galleryModal');
+      document.body.style.paddingRight = '';
+      document.body.classList.remove('modal-open');
+      modal.classList.remove('active');
+    }
+
+    function changeImage(direction) {
+      currentImageIndex += direction;
+      
+      // Зацикливание: если достигли конца, идём в начало
+      if (currentImageIndex >= galleryImages.length) {
+        currentImageIndex = 0;
+      } else if (currentImageIndex < 0) {
+        currentImageIndex = galleryImages.length - 1;
+      }
+      
+      const img = document.getElementById('galleryImage');
+      const currentSpan = document.getElementById('currentImage');
+      
+      // Анимация смены изображения
+      gsap.to(img, {
+        opacity: 0,
+        scale: 0.95,
+        duration: 0.2,
+        onComplete: () => {
+          img.src = galleryImages[currentImageIndex];
+          currentSpan.textContent = currentImageIndex + 1;
+          gsap.to(img, {
+            opacity: 1,
+            scale: 1,
+            duration: 0.3,
+            ease: "back.out(1.2)"
+          });
+        }
+      });
+    }
+
+    // Вычисление ширины скроллбара
+    function getScrollbarWidth() {
+      const outer = document.createElement('div');
+      outer.style.visibility = 'hidden';
+      outer.style.overflow = 'scroll';
+      document.body.appendChild(outer);
+      const inner = document.createElement('div');
+      outer.appendChild(inner);
+      const scrollbarWidth = outer.offsetWidth - inner.offsetWidth;
+      outer.parentNode.removeChild(outer);
+      return scrollbarWidth;
+    }
+
+    document.documentElement.style.setProperty('--scrollbar-width', getScrollbarWidth() + 'px');
+
+    // Обработка загрузки файлов
+    function handleFileSelect(event) {
+      const files = event.target.files;
+      const fileNameDiv = document.getElementById('fileName');
+      
+      if (files.length > 0) {
+        const fileNames = Array.from(files).map(file => file.name).join(', ');
+        fileNameDiv.textContent = `Выбрано файлов: ${files.length} - ${fileNames}`;
+      } else {
+        fileNameDiv.textContent = '';
+      }
+    }
+
+    // Модальное окно политики с фиксом скачка
+    function openModal() {
+      const scrollbarWidth = getScrollbarWidth();
+      document.body.style.paddingRight = scrollbarWidth + 'px';
+      document.body.classList.add('modal-open');
+      document.getElementById('privacyModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.body.style.paddingRight = '';
+      document.body.classList.remove('modal-open');
+      document.getElementById('privacyModal').classList.remove('active');
+    }
+
+    // Управление клавиатурой
+    document.addEventListener('keydown', function(event) {
+      const galleryModal = document.getElementById('galleryModal');
+      const privacyModal = document.getElementById('privacyModal');
+      
+      if (galleryModal.classList.contains('active')) {
+        if (event.key === 'ArrowLeft') {
+          changeImage(-1);
+        } else if (event.key === 'ArrowRight') {
+          changeImage(1);
+        } else if (event.key === 'Escape') {
+          closeGallery();
+        }
+      } else if (privacyModal.classList.contains('active') && event.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    // Закрытие модальных окон при клике вне контента
+    window.onclick = function(event) {
+      const privacyModal = document.getElementById('privacyModal');
+      const galleryModal = document.getElementById('galleryModal');
+      
+      if (event.target === privacyModal) {
+        closeModal();
+      }
+      if (event.target === galleryModal) {
+        closeGallery();
+      }
+    }
+
+    function scrollToTop(e) {
+      e.preventDefault();
+      gsap.to(window, {
+        duration: 1.2,
+        scrollTo: { y: 0 },
+        ease: "power3.inOut"
+      });
+    }
+
+    // Премиальная анимация ракетки и мяча
+    function initPremiumAnimation() {
+      const racket = document.getElementById('racket');
+      const ball = document.getElementById('ball');
+      const impact = document.getElementById('impact');
+      const heroSection = document.getElementById('hero');
+      
+      if (!racket || !ball || !impact || !heroSection) return;
+
+      const isMobile = window.innerWidth <= 768;
+      const tl = gsap.timeline({ delay: 0.5 });
+
+      gsap.set(racket, { 
+        opacity: 0, 
+        scale: 0.5,
+        rotation: -45 
+      });
+      
+      gsap.set(ball, { 
+        opacity: 0,
+        scale: 0.5
+      });
+
+      // Анимация появления
+      tl.to(racket, {
+        opacity: 1,
+        scale: 1,
+        duration: 0.8,
+        ease: "back.out(1.5)"
+      });
+
+      tl.to(ball, {
+        opacity: 1,
+        scale: 1,
+        duration: 0.5,
+        ease: "back.out(1.7)"
+      }, "-=0.3");
+
+      // Замах
+      tl.to(racket, {
+        rotation: 45,
+        x: isMobile ? 0 : -30,
+        y: isMobile ? -15 : -20,
+        duration: 0.6,
+        ease: "power2.in"
+      });
+
+      tl.to('#trail1', {
+        opacity: 0.6,
+        scale: 1.5,
+        duration: 0.3,
+        ease: "power2.out"
+      }, "-=0.6");
+
+      tl.to('#trail1', {
+        opacity: 0,
+        scale: 2,
+        duration: 0.3
+      }, "-=0.3");
+
+      // Удар
+      tl.to(racket, {
+        rotation: -15,
+        x: isMobile ? 0 : 20,
+        y: isMobile ? 5 : 10,
+        duration: 0.15,
+        ease: "power4.out",
+        onStart: () => {
+          // Эффекты удара
+          gsap.to(impact, {
+            opacity: 1,
+            scale: 1.5,
+            duration: 0.1,
+            onComplete: () => {
+              gsap.to(impact, {
+                opacity: 0,
+                scale: 2,
+                duration: 0.3
+              });
+            }
+          });
+
+          gsap.to('.impact-ring', {
+            scale: 1.8,
+            opacity: 1,
+            duration: 0.15,
+            stagger: 0.05,
+            onComplete: function() {
+              gsap.to('.impact-ring', {
+                scale: 2.5,
+                opacity: 0,
+                duration: 0.4
+              });
+            }
+          });
+
+          // Частицы
+          const particles = ['#particle1', '#particle2', '#particle3', '#particle4', '#particle5', '#particle6'];
+          particles.forEach((p, i) => {
+            const angle = (Math.PI * 2 / particles.length) * i;
+            const distance = isMobile ? 60 : 100 + Math.random() * 50;
+            const xOffset = Math.cos(angle) * distance;
+            const yOffset = Math.sin(angle) * distance;
+
+            gsap.to(p, {
+              opacity: 1,
+              x: xOffset,
+              y: yOffset,
+              scale: 1.5,
+              duration: 0.6,
+              ease: "power2.out"
+            });
+
+            gsap.to(p, {
+              opacity: 0,
+              duration: 0.3,
+              delay: 0.4
+            });
+          });
+        }
+      });
+
+      // Возврат ракетки в исходное положение
+      tl.to(racket, {
+        rotation: -15,
+        x: 0,
+        y: 0,
+        duration: 0.5,
+        ease: "power2.out"
+      });
+
+      const heroRect = heroSection.getBoundingClientRect();
+      const ballSize = isMobile ? 40 : 70;
+      
+      // Полет мяча
+      tl.to(ball, {
+        x: isMobile ? 0 : window.innerWidth * 0.9,
+        y: isMobile ? window.innerHeight * 0.12 : window.innerHeight * 0.3,
+        scale: 0.9,
+        rotation: 360 * 2,
+        duration: 0.8,
+        ease: "power2.out"
+      }, "-=0.4");
+
+      // Отскоки
+      // const bounces = 10;
+      // let bounceHeight = isMobile ? window.innerHeight * 0.15 : window.innerHeight * 0.2;
+      
+      // for (let i = 0; i < bounces; i++) {
+      //   const targetY = Math.min(heroRect.height - ballSize - 150, window.innerHeight * 0.75);
+        
+      //   tl.to(ball, {
+      //     y: targetY,
+      //     rotation: `+=${360}`,
+      //     duration: 0.5 - (i * 0.08),
+      //     ease: "power2.in",
+      //     onComplete: i === 0 ? () => {
+      //       const ballRect = ball.getBoundingClientRect();
+      //       gsap.to(impact, {
+      //         left: ballRect.left + ballSize/2 + 'px',
+      //         top: ballRect.top + ballSize/2 + 'px',
+      //         opacity: 0.7,
+      //         scale: 1.2,
+      //         duration: 0.1,
+      //         onComplete: () => {
+      //           gsap.to(impact, {
+      //             opacity: 0,
+      //             scale: 1.8,
+      //             duration: 0.3
+      //           });
+      //         }
+      //       });
+      //     } : null
+      //   });
+
+      //   if (i < bounces - 1) {
+      //     bounceHeight *= 0.5;
+      //     tl.to(ball, {
+      //       y: targetY - bounceHeight,
+      //       rotation: `+=${180}`,
+      //       duration: 0.4 - (i * 0.07),
+      //       ease: "power2.out"
+      //     });
+      //   }
+      // }
+
+      tl.to(ball, {
+        y: Math.min(heroRect.height - ballSize - 150, window.innerHeight * 0.75),
+        scale: 1,
+        duration: 0.2,
+        ease: "bounce.out"
+      });
+
+      tl.to(ball, {
+        rotation: '+=5',
+        yoyo: true,
+        repeat: 3,
+        duration: 0.15,
+        ease: "sine.inOut"
+      });
+
+      // НОВАЯ ЧАСТЬ: Постоянное движение ракетки влево-вправо после анимации
+      tl.add(() => {
+        gsap.to(racket, {
+          x: isMobile ? 15 : 30,
+          duration: 2,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1
+        });
+      });
+    }
+
+    // Бургер-меню
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+
+    if (burger && nav) {
+      burger.addEventListener('click', () => {
+        nav.classList.toggle('active');
+        burger.classList.toggle('active');
+      });
+
+      document.querySelectorAll('#nav a').forEach(link => {
+        link.addEventListener('click', () => {
+          nav.classList.remove('active');
+          burger.classList.remove('active');
+        });
+      });
+    }
+
+    // Плавная прокрутка
+    function scrollToSection(selector) {
+      const element = document.querySelector(selector);
+      if (element) {
+        gsap.to(window, {
+          duration: 1,
+          scrollTo: {
+            y: element,
+            offsetY: 80
+          },
+          ease: "power2.inOut"
+        });
+      }
+    }
+
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = this.getAttribute('href');
+        scrollToSection(target);
+      });
+    });
+
+    // GSAP ScrollTrigger анимации
+    gsap.utils.toArray('.section-title').forEach(title => {
+      gsap.from(title, {
+        scrollTrigger: {
+          trigger: title,
+          start: "top 90%",
+          toggleActions: "play none none none"
+        },
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        ease: "power3.out"
+      });
+    });
+
+    gsap.from('.about-text', {
+      scrollTrigger: {
+        trigger: '.about-text',
+        start: "top 80%",
+        toggleActions: "play none none none"
+      },
+      opacity: 0,
+      x: -80,
+      duration: 1,
+      ease: "power3.out"
+    });
+
+    gsap.from('.about-img', {
+      scrollTrigger: {
+        trigger: '.about-img',
+        start: "top 80%",
+        toggleActions: "play none none none"
+      },
+      opacity: 0,
+      x: 80,
+      duration: 1,
+      ease: "power3.out"
+    });
+
+    gsap.utils.toArray('.feature-card').forEach((card, index) => {
+      gsap.from(card, {
+        scrollTrigger: {
+          trigger: card,
+          start: "top 85%",
+          toggleActions: "play none none none"
+        },
+        opacity: 0,
+        y: 60,
+        duration: 0.8,
+        delay: index * 0.2,
+        ease: "power3.out"
+      });
+    });
+
+    gsap.utils.toArray('.price-card').forEach((card, index) => {
+      gsap.from(card, {
+        scrollTrigger: {
+          trigger: card,
+          start: "top 85%",
+          toggleActions: "play none none none"
+        },
+        opacity: 0,
+        y: 60,
+        scale: 0.95,
+        duration: 0.8,
+        delay: index * 0.15,
+        ease: "back.out(1.2)"
+      });
+    });
+
+    gsap.utils.toArray('.subscription-card').forEach((card, index) => {
+      gsap.from(card, {
+        scrollTrigger: {
+          trigger: card,
+          start: "top 85%",
+          toggleActions: "play none none none"
+        },
+        opacity: 0,
+        y: 50,
+        rotation: -5,
+        duration: 0.6,
+        delay: index * 0.1,
+        ease: "back.out(1.5)"
+      });
+    });
+
+    gsap.utils.toArray('.gallery-item').forEach((item, index) => {
+      gsap.from(item, {
+        scrollTrigger: {
+          trigger: item,
+          start: "top 85%",
+          toggleActions: "play none none none"
+        },
+        opacity: 0,
+        scale: 0.8,
+        duration: 0.6,
+        delay: index * 0.1,
+        ease: "back.out(1.7)"
+      });
+    });
+
+    gsap.utils.toArray('.stat-number').forEach(element => {
+      const count = +element.getAttribute('data-count');
+      gsap.from(element, {
+        scrollTrigger: {
+          trigger: element,
+          start: "top 85%",
+          toggleActions: "play none none none"
+        },
+        innerText: 0,
+        duration: 2.5,
+        snap: { innerText: 1 },
+        ease: "power1.out"
+      });
+    });
+
+    gsap.from('.contact-form', {
+      scrollTrigger: {
+        trigger: '.contact-form',
+        start: "top 85%",
+        toggleActions: "play none none none"
+      },
+      opacity: 0,
+      y: 50,
+      duration: 1,
+      ease: "power3.out"
+    });
+
+    // Обработка формы
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Спасибо за заявку! Мы свяжемся с вами в ближайшее время.');
+        this.reset();
+        document.getElementById('fileName').textContent = '';
+      });
+    }
+
+    // Инициализация
+    window.addEventListener('load', () => {
+      initPremiumAnimation();
+      
+      gsap.from('.hero-content', {
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        delay: 0.3,
+        ease: "power3.out"
+      });
+
+      gsap.from('.hero h1', {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        delay: 0.5,
+        ease: "power3.out"
+      });
+
+      gsap.from('.hero p', {
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        delay: 0.7,
+        ease: "power3.out"
+      });
+
+      gsap.from('.hero .btn', {
+        opacity: 0,
+        scale: 0.8,
+        y: 20,
+        duration: 0.8,
+        delay: 0.9,
+        ease: "back.out(1.5)"
+      });
+    });
+  </script>
+</body>
+</html>
